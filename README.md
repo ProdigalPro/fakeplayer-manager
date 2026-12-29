@@ -1,18 +1,18 @@
 <p align="center">
-  <img src="src/main/resources/assets/fakeplayer-manager/icon.png" alt="假人综合管理中枢 / FakePlayer Command Hub" width="144" height="144" />
+  <img src="common/src/main/resources/assets/fakeplayer-manager/icon.png" alt="假人综合管理中枢 / FakePlayer Manager" width="144" height="144" />
 </p>
 
-<h1 align="center">假人综合管理中枢 · FakePlayer Command Hub</h1>
+<h1 align="center">假人综合管理中枢 · FakePlayer Manager</h1>
 
 <p align="center">
-  <b>面向 Minecraft 26.2 (Fabric) 的全能型 Carpet 假人可视化管理中枢与开放扩展平台</b><br/>
-  <b>All-in-One Visual Fake-Player Command Hub &amp; Extensible Platform for Minecraft 26.2 (Fabric)</b>
+  <b>面向 Minecraft 1.21 – 26.4 (Fabric) 的 Carpet 假人可视化管理中枢、自动工坊与开放扩展平台</b><br/>
+  <b>All-in-One Visual Fake-Player Manager, Workflow Studio &amp; Extensible Platform for Minecraft 1.21 – 26.4 (Fabric)</b>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Minecraft-26.2-3FC68F?style=flat-square" alt="Minecraft 26.2" />
+  <img src="https://img.shields.io/badge/Minecraft-1.21--26.4-3FC68F?style=flat-square" alt="Minecraft 1.21-26.4" />
   <img src="https://img.shields.io/badge/Loader-Fabric-5BA8FF?style=flat-square" alt="Fabric" />
-  <img src="https://img.shields.io/badge/Java-25-F0B954?style=flat-square" alt="Java 25" />
+  <img src="https://img.shields.io/badge/Java-21%20%2F%2025-F0B954?style=flat-square" alt="Java 21 / 25" />
   <img src="https://img.shields.io/badge/Extension%20API-v1-B48CF2?style=flat-square" alt="API v1" />
   <img src="https://img.shields.io/badge/License-MIT--NC-EE6B73?style=flat-square" alt="MIT-NC License" />
 </p>
@@ -30,76 +30,77 @@
 
 ## 简体中文介绍
 
-**假人综合管理中枢（FakePlayer Command Hub，Mod ID：`fakeplayer-manager`）** 是一款专为 Minecraft `26.2` Fabric 与 Carpet 生态打造的高颜值、高实用性假人可视化管理模组。  
-无需反复记忆冗长的 `/player` 指令，通过一个快捷键（默认 **`F7`**）即可完成**假人建档、拖拽派遣/召回、3D 模型与动作预览、中文快捷指令、在线与休眠离线背包/末影箱管理、Tab 列表生命与饱食监控、聊天刷屏静默**等全流程操作，并内置**开放扩展接口（API v1）**，方便第三方假人/机器人模组无缝接入。
+**假人综合管理中枢（FakePlayer Manager，Mod ID：`fakeplayer-manager`）** 是一款专为 Minecraft `1.21 – 26.4` Fabric 与 Carpet 生态打造的可视化假人管理与自动化工坊模组。  
+通过自定义快捷键（默认 **`F7`** 打开管理中枢、**`F8`** 新建假人档案、**`F9`** 打开自动工坊）即可完成假人建档与归类、拖拽派遣/召回、可视化自动工坊与定时运行、地毯规则动态管理、在线与离线背包/末影箱/快捷潜影盒管理、Tab 生命饱食监控与聊天刷屏静默，并内置**开放扩展接口（API v1）**供第三方假人模组接入。
 
-### 核心功能详解
+### 核心功能
 
-#### 1. 共享档案库与直观拖拽交互
-- **双栏实时同步**：左侧「在场」与中间「已存档」双栏实时同步，假人派遣/召回/状态变更即时刷新，无需反复开关界面。
-- **拖拽即操作**：
+#### 1. 共享档案库、拖拽交互与分类管理
+- **在场 / 已存档双栏实时同步**：
   - 从「已存档」拖入「在场」→ **立即派遣假人**；
   - 从「在场」拖入「已存档」→ **立即召回假人**；
   - 在「已存档」栏内上下拖动 → **自由调整假人排序**并持久化保存。
-- **新增假人一步到位**：点击 `+ 新增假人` 自动填充当前位置、朝向与顺延编号（默认显示 `假人_1`、`假人_2`…），支持「仅保存档案」或「新增并派遣」，配置完直接召唤。
-- **清晰的档案双向同步**：
-  - **按档案归位（档案 → 假人）**：将在场假人重置回档案记录的坐标与预设动作；
-  - **以当前位置覆盖档案（假人 → 档案）**：将假人当前的新位置/状态写回档案，支持「完整覆盖 / 仅覆盖档案 / 另存为新档案」。
-- **跨维度一键传送**：支持 **`传送到假人身边`**（在场假人）与 **`传送到档案位置`**（休眠假人），以及 **`传送假人到我身边`**。
+- **清爽右键二级菜单**：假人详情与定位弹窗、归属自定义分类、假人实时动作、跨维度传送（传送到假人/档案位置、传送假人到我身边）与高亮追踪均收纳至不重叠二级右键菜单。
+- **维度筛选、自定义分类与独立「隐藏」分类**：支持按维度与玩家自定义分类筛选，并支持将不常用假人归入独立客户端「隐藏」分类（不介入自动工坊）。
+- **右侧工坊速览与操作日志**：三栏模式下右侧可直接一键触发工作流开关机并查看最近操作审计，支持一键切换「极简双栏」留出更宽 JEI 空间。
+- **底部批量操作与档案双向同步**：支持 `全部派遣 / 全部召回 / 全部中止`，以及按档案归位 / 覆盖保存档案（完整覆盖、仅覆盖档案或另存为新档案）。
 
-#### 2. 精简控制面板与 3D 交互预览
-- **全皮肤 3D 假人预览**：完整支持在线与休眠/离线假人的皮肤缓存渲染（含帽子、外套等外层皮肤）；默认静止不随鼠标乱晃，**鼠标按住可 360° 拖动旋转，双击回正**。
-- **姿势预览按钮**：预览框右下角内置 **`潜 / 走 / 跑`** 动作预览切换，直观查看假人外观与姿态。
-- **精简高频操作行**：控制面板聚焦 **`[编辑] [背包] [前往] [删除]`**，去掉与卡片/拖拽重复的冗余按钮。
-- **底部批量操作与审计日志**：一键 `全部派遣 / 全部召回 / 全部中止`，控制面板右下角实时记录最近操作审计。
+#### 2. 假人自动工坊（可视化工作流编排）
+- **本地 / 服务端双工作流列表**：支持客户端本地配置与服务端共享工作流双标签管理，一键「上传」到服务端或「存本地」备份，支持拖拽调序与自定义工作流名称及开关按钮文字。
+- **低代码可视化流程编辑**：
+  - 顶部独立 **「所需假人」** 选择栏，画布步骤弹窗中的目标假人严格匹配已选假人列表；
+  - 左侧 **「指令 | 红石」** 积木素材箱，支持拖拽插入、拖拽调序、拖出画布删除、双击追加与右键画布二级菜单快速插入；
+  - 支持假人上下线切换、上线前自动清理残留动作、动作/地毯工作指令、等待延时、自定义指令与独立 **红石方块开关状态判断**（支持立即检测状态、满足条件跳过下一步或结束流程）。
+- **定时与周期运行**：支持配置「延时启动 / 运行时长后自动关机 / 冷却后周期循环」，并配有独立工作流聊天进度播报。
+- **便捷交互选项**：
+  - 编辑页默认开启 **「自动保存」**（点击返回、按 `E` / `Esc` 或关闭编辑页时自动保存，可按需开关）；
+  - 可选 **「执行后关闭」** 开关，在工作流总览页、编辑页或主界面触发开关机/定时运行时自动关闭界面返回游戏。
 
-#### 3. 无限可扩展纯中文快捷指令系统
-- **纯中文界面 + 完整指令悬停提示**：按钮正面不暴露英文命令，鼠标悬停即显示完整执行的指令与中文作用说明，点击后**立即执行**（主界面单人模式默认不暂停游戏）。
-- **自由增删改与色标分组**：支持无限数量快捷指令，右键任意指令可编辑、自定义按钮色标、调整单次/持续/定时循环（精确到刻与秒）或删除，也支持自定义服务端指令（支持 `{name}`、`{executor}` 占位符）。
-- **窄屏自适应向下滚动**：页面宽度变窄时快捷指令网格自动在 4 列 / 3 列 / 2 列间切换，并支持滚轮平滑向下滚动。
+#### 3. 地毯指令中心
+- 动态识别当前服务端已安装的 Carpet 及主流扩展模组（如 GCA、Carpet Org Addition、TIS、AMS、FGA 等），仅展示实际已注册且与假人/工坊相关的规则。
+- 划分为 **核心必开 / 工坊工作 / 驻留防护 / 性能定位** 4 个中文分类，支持搜索与一键切换。
 
-#### 4. 在线与休眠离线假人背包 & 末影箱管理
-- **GCA 风格上下对齐 1:1 背包**：假人装备栏（4 护甲 + 副手）、27 格主背包、9 格快捷栏 + `1~9` 实时主手切换条，与玩家自身背包严格垂直对齐，支持 `Shift+点击` 智能转移。
-- **休眠假人离线背包编辑**：假人召回后依然可直接打开并修改其装备、背包与末影箱，关闭自动写入玩家存档，下次派遣立即生效。
-- **悬浮末影箱抽屉（可调位置 + 真正默认展开）**：
-  - 支持将「假人末影箱」与「我的末影箱」停靠在 **`右侧悬浮`** 或 **`左侧 · 快捷指令下方`**，在背包底栏可点击 **`⇄ 换边`** 一键实时切换；
-  - 设置中开启「默认展开」后由服务端同步初始化，打开背包第 1 帧即保持展开状态，彻底杜绝闪烁与合拢。
-- **生态兼容与防冲突**：精准识别并兼容 **Carpet Org Addition**、**GCA**、**QuickShulker**（绝不误拦截潜影盒或工作台），全面上报悬浮抽屉区域给 **JEI** 避免遮挡。
+#### 4. 在线 & 离线假人背包、末影箱与快捷潜影盒
+- **GCA 风格上下对齐 1:1 背包**：完整支持装备栏（4 护甲 + 副手）、27 格主背包、9 格快捷栏、`1~9` 主手切换条、`Shift+点击` 智能转移，并在在场假人标题栏提供 **「一键下线」**。
+- **休眠假人离线背包编辑与防丢包保护**：召回后的假人可直接离线编辑背包、装备与末影箱并回写存档；上下线过程自动兜底恢复背包数据，防止特定地毯组合下背包丢失。
+- **悬浮末影箱抽屉**：支持将「假人末影箱」与「我的末影箱」停靠在 **右侧悬浮** 或 **左侧快捷指令下方**，支持实时换边与服务端同步默认展开。
+- **纯中文快捷指令抽屉**：在场假人背包左侧提供可滚动快捷指令栏，支持无限自定义、色标区分、单次 / 持续 / 循环 / **`perTick`（每刻多次）** 模式、编辑已有指令时快捷切换同种指令，以及自定义服务端指令（支持 `{name}` / `{executor}`）。
+- **QuickShulker 快捷潜影盒悬浮窗**：在玩家背包、假人背包与双方末影箱中直接打开可拖动顶层潜影盒悬浮窗，不替换背包界面且同步避让 JEI。
 
-#### 5. Tab 状态监控、权限控制、静默与个性化 UI
-- **Tab 列表增强**：在 Tab 玩家列表将假人显示为中文备注名，并实时显示彩色 **`❤生命 饱饱食`**（可独立开关）。
-- **精细化权限同步**：适配 OP、单人创造作弊与 Carpet `commandPlayer` 规则；「允许创造模式假人 / 允许 OP 假人」全局开关严格校验 **OP 4 级管理员权限**，取消 OP 后实时同步回收。
-- **聊天消息静默与 7 天归档**：分类型折叠假人进出世界、背包打开与操作刷屏，自动保存 7 天记录并支持搜索与一键复制。
-- **高度可定制的清晰扁平 UI**：
-  - 8 套高质感纯色主题 + `config/fakeplayer-manager/themes/*.json` 自定义配色扩展；
-  - 窗口缩放（75%–130%）、窄/标准/宽 3 档宽度实时调节、**极简双栏模式**（隐藏控制面板并在右侧完整展示 JEI）；
-  - 每个功能模块均可独立开关，全页面支持 **`E` / `Esc`** 快捷关闭，并智能区分「从主页打开返回主页」与「世界右键打开返回世界」；
-  - 高像素史蒂夫全息指挥徽标（Mod Menu 512×512 高清图标 + UI 内部 8 帧眨眼动态图标）。
+#### 5. Tab 监控、权限控制、消息静默与个性化 UI
+- **Tab 列表增强**：在 Tab 列表显示假人中文备注名及彩色生命值与饱食度（可独立开关）。
+- **精细化权限同步**：适配 OP、单人创造作弊与 Carpet `commandPlayer` 规则；「允许创造模式假人」全局开关严格校验 **OP 4 级管理员权限**。
+- **聊天消息静默与 7 天归档**：分类型静默假人进出、预加载、召唤/召回、传送、开包与保存提示（工作流进度与错误消息默认保留），自动保存 7 天记录并支持搜索与复制。
+- **清晰扁平 UI 与全界面 JEI 适配**：
+  - 3 套精选纯色主题（`ink-dark` / `nordic-mist` / `amber-noir`）+ `config/fakeplayer-manager/themes/*.json` 自定义纯色 JSON 主题；
+  - 界面尺寸（小巧 / 标准 / 放大）与宽度（窄版 / 标准 / 宽屏）三档调节、全模块可开关、交互式可拖动滚动条与快捷键自由绑定；
+  - 所有页面与弹窗保持 JEI 清晰可见，弹窗、下拉框、二级菜单与悬浮提示渲染在 JEI 上层且不挤动 JEI 排版。
 
 #### 6. 开放扩展端口（API v1）
-模组对外开放了稳定的 `com.fakeplayermanager.api` 扩展端口与 Fabric Entrypoint（`"fakeplayer-manager"`），任何第三方假人/机器人/自动化模组无需 Mixin 即可接入：
-- **`FakePlayerBackend`**：接入自定义假人引擎（识别、权限校验、派遣、召回、停止与命令分发，内置 Carpet 后端优先级 `0`）；
-- **`HubActionProvider`**：向管理中枢注册自定义快捷动作与服务端处理器；
-- **`HubEventListener`**：监听假人派遣、召回、档案保存/删除、背包打开、快捷指令执行等生命周期事件。
+模组提供稳定的 `com.fakeplayermanager.api` 扩展端口与 Fabric Entrypoint（`"fakeplayer-manager"`），第三方假人/机器人模组无需 Mixin 即可接入：
+- **`FakePlayerBackend`**：接入自定义假人引擎；
+- **`HubActionProvider`**：注册自定义快捷动作与服务端处理器；
+- **`HubEventListener`**：监听假人派遣、召回、档案变更、背包打开与快捷指令执行事件。
 
-> 详细接入指南与完整代码示例请查阅 **[docs/API.md](docs/API.md)**。
+> 详细接入指南与代码示例请查阅 **[docs/API.md](docs/API.md)**。
 
-### 环境要求与构建
+### 支持版本与构建
 
-| 项目 | 要求 |
-| :--- | :--- |
-| Minecraft | `26.2` |
-| Fabric Loader | `>= 0.19.3` |
-| Fabric API | `>= 0.158.0+26.2` |
-| Java | `JDK 25` |
-| 推荐搭配 | `Carpet Mod`、`JEI`、`Mod Menu` |
+统一多版本仓库（`common/` 共享核心 + `versions/<mc>/` 共 11 个目标版本）：
 
-```bash
-# 克隆并构建
-git clone https://github.com/sunxunshuai/fakeplayer-command-hub.git
-cd fakeplayer-command-hub
-./gradlew clean build
-# 构建产物位于 build/libs/fakeplayer-manager-26.2-<version>.jar
+| 版本目录 | Minecraft | 字节码目标 | 构建工具链 |
+| :--- | :--- | :--- | :--- |
+| `versions/1.21-1.21.1` ~ `versions/1.21.11` | `1.21` – `1.21.11`（7 个版本） | Java 21 (Fabric Intermediary) | Loom 1.20.2 (JDK 25) |
+| `versions/26.1-26.1.2` ~ `versions/26.4` | `26.1` – `26.4`（4 个版本） | Java 25 (Unobfuscated) | Loom 1.20.2 (JDK 25) |
+
+```powershell
+# 克隆并一键构建全部 11 个版本（产物输出至 dist/）
+git clone https://github.com/ProdigalPro/fakeplayer-manager.git
+cd fakeplayer-manager
+.\build-all.ps1
+
+# 仅构建指定版本（例如 1.21.11 和 26.4）
+.\build-all.ps1 -Targets '1.21.11','26.4'
 ```
 
 ---
@@ -108,40 +109,39 @@ cd fakeplayer-command-hub
 
 ## English Documentation
 
-**FakePlayer Command Hub** (`fakeplayer-manager`) is a comprehensive, visual fake-player management hub and open extension platform for **Minecraft 26.2 (Fabric)** and the **Carpet** ecosystem.  
-Press a single hotkey (default **`F7`**) to manage shared server-side fake-player profiles, drag-and-drop summon/recall/reorder bots, inspect 3D skin previews with pose animations, run unlimited customizable quick actions, manage both live and offline (recalled) inventories & Ender Chests, monitor live vitals on the Tab list, silence chat spam, and plug in external bot mods through **Extension API v1**.
+**FakePlayer Manager** (`fakeplayer-manager`) is an all-in-one visual fake-player manager, low-code workflow studio, and open extension platform for **Minecraft 1.21 – 26.4 (Fabric)** and the **Carpet** ecosystem.  
+Use customizable hotkeys (default **`F7`** Manager Hub, **`F8`** Create Profile, **`F9`** Workflow Studio) to manage shared server-side profiles, drag-and-drop summon/recall/reorder bots, build startup/shutdown & scheduled workflows with redstone state checks, manage installed Carpet rules, edit live & offline inventories / Ender Chests / QuickShulker floating popups, monitor Tab vitals, silence chat spam, and plug in external bot mods through **Extension API v1**.
 
 ### Key Features
 
-1. **Shared Server Profiles & Drag-and-Drop Workflow**
-   - Live real-time sync between **Online** and **Saved** lists without reopening the GUI.
-   - Drag Saved → Online to **summon**, Online → Saved to **recall**, and drag Saved cards vertically to **reorder**.
-   - One-click **Add & Summon**, explicit directional syncing (**Restore to Profile `[Profile → Bot]`** vs **Overwrite Profile `[Bot → Profile]`**), and **cross-dimension Teleport to Bot / Profile**.
-2. **Streamlined Control Panel & Interactive 3D Preview**
-   - Full outer-layer skin caching for both online and dormant/recalled fake players.
-   - Stationary by default; **drag to rotate 360°**, **double-click to reset**, and preview **Sneak / Walk / Run** animations.
-   - Focused `[Edit] [Inventory] [Teleport] [Delete]` action row, batch footer (`Summon All / Recall All / Stop All`), and live audit log.
-3. **Unlimited Customizable Quick Actions**
-   - Full hover tooltips showing the exact command and description; executes immediately without pausing singleplayer.
-   - Unlimited entries with right-click edit/delete, accent color tags, once/continuous/interval modes, custom commands (`{name}`, `{executor}`), and responsive 4/3/2-column vertical scrolling on narrow screens.
-4. **Live & Offline Fake-Player Inventory + Ender Chest Drawers**
-   - Native 1:1 GCA-aligned dual-inventory layout with armor, offhand, 1–9 active hotbar strip, and `Shift+Click` smart transfer.
-   - **Offline Inventory Editing**: directly edit equipment, inventory, and Ender Chest of recalled/dormant fake players (saved directly to playerdata).
-   - **Configurable Floating Ender Chests**: dock on the **Right** or **Left below Quick Actions** with a live **`⇄ Swap Side`** footer button, plus server-synchronized **Default-Open** state from frame 0.
-   - Precision compatibility with **Carpet Org Addition**, **GCA**, **QuickShulker** (never hijacks shulker boxes), and **JEI** exclusion zones.
-5. **Tab Vitals, Permission Guard, Chat Silencer & Customizable Flat UI**
-   - Live colored **`❤HP` & `Food`** indicators + custom display names in the Tab overlay (individually toggleable).
-   - Strict **OP Level 4** guard for server-wide Creative/OP bot switches with real-time revocation sync.
-   - Categorized chat silencer with 7-day searchable/copyable log.
-   - 8 curated sharp-corner flat themes + custom JSON themes (`config/fakeplayer-manager/themes/*.json`), live UI scale & width presets, **Minimalist 2-Column Mode** (keeps JEI fully visible), per-module toggles, `E`/`Esc` close, and a high-pixel Steve Command Hub emblem (512×512 Mod Menu icon + 8-frame live animated in-GUI emblem).
-6. **Open Extension Port (API v1)**
-   - Built-in public API (`com.fakeplayermanager.api`) and Fabric entrypoint (`"fakeplayer-manager"`) enabling third-party fake-player/bot mods to plug in custom backends (`FakePlayerBackend`), custom quick actions (`HubActionProvider`), and lifecycle listeners (`HubEventListener`) without mixins.
-   - See **[docs/API.md](docs/API.md)** for full integration instructions and examples.
+1. **Shared Server Profiles, Drag-and-Drop & Categories**
+   - Live real-time sync between **Online** and **Saved** columns: drag Saved → Online to summon, Online → Saved to recall, and drag vertically to reorder.
+   - Non-overlapping two-level right-click menus for detail/location modal, custom categories, live actions, cross-dimension teleportation, and glow tracking.
+   - Dimension filter, player-defined custom categories, client-side **Hidden** category (excluded from Workflow Studio), right-side Workflow Quick Control + Audit Log column (toggleable into Minimalist 2-Column mode), and batch footer (`Summon All / Recall All / Stop All`).
+2. **FakePlayer Workflow Studio**
+   - Dual **Local / Server** workflow tabs with one-click upload & local backup, drag-to-reorder, and custom startup/shutdown switch labels.
+   - Visual drag-and-drop flow editor with a dedicated **Required Fakes** roster (step modal target picker strictly matches selected fakes), command & redstone blocks, live redstone state probing (`skip next` / `stop phase`), and configurable delayed / timed / cyclic scheduling with dedicated chat progress notifications.
+   - Built-in **Auto-Save** in the editor (enabled by default on Back / `E` / `Esc` / close) and an optional **Auto-Close on Run** toggle that closes the Workflow Studio or Main Hub when triggering startup, shutdown, or scheduled runs.
+3. **Carpet Command Center**
+   - Dynamically detects installed Carpet & Carpet-extension rules on the server (GCA, Org, TIS, AMS, FGA, etc.) and organizes active fake-player/workflow rules into 4 localized categories.
+4. **Live & Offline Inventory, Ender Chest Drawers & QuickShulker**
+   - Native 1:1 GCA-aligned dual inventory with armor, offhand, 1–9 active hotbar strip, `Shift+Click` transfer, and one-click **Recall** button for online fake players.
+   - Direct offline inventory/armor/Ender Chest editing for dormant fake players plus automatic inventory-recovery safeguards across summon/recall.
+   - Dockable floating Ender Chest drawers (Right or Left below Quick Actions) with live side-swap and server-synced default-open state.
+   - Scrollable Quick Actions drawer supporting `once` / `continuous` / `interval` / **`perTick`** modes, quick sibling-action switching, and custom commands (`{name}`, `{executor}`).
+   - Draggable top-layer **QuickShulker** floating popup directly inside player/bot inventories and Ender Chests without leaving the screen.
+5. **Tab Vitals, Permission Guard, Chat Silencer & JEI-Friendly Flat UI**
+   - Tab list custom display names with colored HP & Food indicators.
+   - Strict **OP Level 4** guard for the server-wide Creative fake-player switch.
+   - Categorized chat silencer with 7-day searchable/copyable log (workflow progress and errors remain visible by default).
+   - 3 curated solid themes (`ink-dark`, `nordic-mist`, `amber-noir`) + custom JSON themes (`config/fakeplayer-manager/themes/*.json`), 3-tier UI size & width presets, customizable keybindings, and full above-JEI layering for all modals, menus, dropdowns, and tooltips without shifting JEI layout.
+6. **Open Extension API (v1)**
+   - Public `com.fakeplayermanager.api` (`FakePlayerBackend`, `HubActionProvider`, `HubEventListener`) via the `"fakeplayer-manager"` Fabric entrypoint. See **[docs/API.md](docs/API.md)**.
 
 ### Building from Source
 
-- **Requirements**: JDK 25, Fabric Loader `>= 0.19.3`, Minecraft `26.2`.
-- Run `./gradlew clean build` (or `.\gradlew.bat clean build` on Windows). Output JAR is written to `build/libs/`.
+- **Requirements**: JDK 25 (compiles `1.21–1.21.11` targeting Java 21 and `26.1–26.4` targeting Java 25).
+- Run `.\build-all.ps1` to build all 11 versions into `dist/`, or `./gradlew build` inside any `versions/<mc>/` directory.
 
 ---
 

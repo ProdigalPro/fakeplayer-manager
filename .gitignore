@@ -1,8 +1,12 @@
 # Gradle & Build outputs
 .gradle/
 build/
+dist/
 out/
 run/
+
+# Local handoff / scratch notes
+docs/HANDOFF.md
 
 # IDE & OS metadata
 .idea/
@@ -21,3 +25,4 @@ ref/
 libs/
 *.jar
 !gradle/wrapper/gradle-wrapper.jar
+!versions/*/gradle/wrapper/gradle-wrapper.jar

@@ -1,0 +1,94 @@
+plugins {
+    id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+    id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+repositories {
+    maven {
+        name = "Jared's Maven (JEI)"
+        url = "https://maven.blamejared.com/"
+    }
+    maven {
+        name = "Modrinth"
+        url = "https://api.modrinth.com/maven"
+    }
+}
+
+loom {
+    splitEnvironmentSourceSets()
+
+    mods {
+        "fakeplayer-manager" {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+}
+
+sourceSets {
+    main {
+        java {
+            srcDir '../../common/src/main/java'
+        }
+        resources {
+            srcDir '../../common/src/main/resources'
+        }
+    }
+    client {
+        java {
+            srcDir '../../common/src/client/java'
+        }
+        resources {
+            srcDir '../../common/src/client/resources'
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    def localJei = fileTree(dir: "libs", include: ["jei-*.jar"])
+    if (!localJei.isEmpty()) {
+        modClientCompileOnly localJei
+    } else {
+        modClientCompileOnly "mezz.jei:jei-1.21.11-fabric-api:27.55.0.122"
+    }
+}
+
+processResources {
+    def version = project.version
+    inputs.property "version", version
+
+    filesMatching("fabric.mod.json") {
+        expand "version": version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 21
+    it.options.encoding = "UTF-8"
+}
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+jar {
+    def projectName = project.archives_base_name
+    inputs.property "projectName", projectName
+
+    from("../../LICENSE") {
+        rename { "${it}_$projectName" }
+    }
+}

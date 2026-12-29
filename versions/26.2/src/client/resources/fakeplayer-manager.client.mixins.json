@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "com.fakeplayermanager.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "PlayerTabOverlayMixin",
+    "ClientPacketListenerMixin",
+    "GuiGraphicsExtractorMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
