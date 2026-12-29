@@ -84,6 +84,34 @@
 
 > 详细接入指南与代码示例请查阅 **[docs/API.md](docs/API.md)**。
 
+### 核心功能所需地毯指令
+
+| 规则名称 | 推荐开启指令 | 所属模组 | 依赖此规则的核心功能 |
+| :--- | :--- | :--- | :--- |
+| `commandPlayer` | `/carpet commandPlayer true` | [Carpet Mod](https://github.com/gnembon/fabric-carpet) | **必开**：新增派遣、拖拽上下线、自动工坊、快捷指令、批量控制 |
+| `allowSpawningOfflinePlayers` | `/carpet allowSpawningOfflinePlayers true` | [Carpet Mod](https://github.com/gnembon/fabric-carpet) | 新增假人自动编号（`Fake_1/2/3...`）与自定义离线名档案派遣 |
+| `openFakePlayerInventory` | `/carpet openFakePlayerInventory true` | [GCA](https://github.com/Gu-ZT/gugle-carpet-addition) | 世界右键在场假人自动触发「假人背包接管」界面 |
+| `openFakePlayerEnderChest` | `/carpet openFakePlayerEnderChest true` | [GCA](https://github.com/Gu-ZT/gugle-carpet-addition) | 假人背包「假人末影箱 / 我的末影箱」悬浮抽屉接管 |
+| `openPlayerInventory` | `/carpet openPlayerInventory fake_player` | [Carpet Org Addition](https://github.com/fcsailboat/Carpet-Org-Addition) | 未装 GCA 时作为世界右键假人背包/末影箱接管入口（推荐值 `fake_player`） |
+| `playerCommandOpenPlayerInventory` | `/carpet playerCommandOpenPlayerInventory true` | [Carpet Org Addition](https://github.com/fcsailboat/Carpet-Org-Addition) | 纯客户端兼容模式或关闭背包接管时的原生回退 |
+| `playerCommandTeleportFakePlayer` | `/carpet playerCommandTeleportFakePlayer true` | [Carpet Org Addition](https://github.com/fcsailboat/Carpet-Org-Addition) | 右键菜单「传送假人到我身边」与快捷传送指令 |
+| `fakePlayerRemoteSpawning` | `/carpet fakePlayerRemoteSpawning true` | [Carpet TIS Addition](https://github.com/TISUnion/Carpet-TIS-Addition) | 跨维度档案派遣、自动工坊远程开关机、底部「全部派遣」 |
+
+### 全部功能联动模组（地毯与背包生态）
+
+| 模组名称 | Mod ID | GitHub 仓库 | 定位 | 联动功能与指令 |
+| :--- | :--- | :--- | :--- | :--- |
+| **Carpet Mod** | `carpet` | https://github.com/gnembon/fabric-carpet | **核心必装** | `/player` 上下线/动作引擎、地毯规则动态同步管理 |
+| **GCA (Gugle Carpet Addition)** | `gca` / `gugle-carpet-addition` | https://github.com/Gu-ZT/gugle-carpet-addition | 强烈推荐 | 右键假人背包/末影箱接管、自动补货/潜影盒补货/自动换工具/自动钓鱼、退档驻留与挂机动作持久化 |
+| **Carpet Org Addition** | `carpet-org-addition` | https://github.com/fcsailboat/Carpet-Org-Addition | 强烈推荐 | `/playerAction` 13 个工坊工作积木（交易、虚空交易、1/4/9 格合成、切石、分拣、清箱/填箱、钓鱼、种植、停止）、`/player esc`、开包与传送、死亡不掉落/自动回血/清击退、内存泄漏修复 |
+| **Carpet TIS Addition** | `carpet-tis-addition` | https://github.com/TISUnion/Carpet-TIS-Addition | 强烈推荐 | 远程/跨维度召唤、快捷指令与工坊 `perTick` 单刻高频动作模式、按真人时序运算 |
+| **Carpet AMS Addition** | `carpet-ams-addition` | https://github.com/Minecraft-AMS/Carpet-AMS-Addition | 推荐 | 工坊假人区块加载开关（`/playerChunkLoading`）、禁入下界门、拾取控制、客户端交互逻辑、离线 UUID、默认生存模式、`/leader` 高亮定位 |
+| **Carpet FGA Addition** | `carpet-fga-addition` | https://github.com/halfkite/Carpet-FGA-Addition | 可选扩展 | 档案异步预加载（预加载提示已自动静默）、区域控制与寻路、丢弃筛选增强、背包自动整理、重连状态恢复 |
+| **Carpet PRY Addition** | `carpet-pry-addition` | https://github.com/brokeyuan/Carpet-PRY-Addition | 可选扩展 | 工坊持续清包（`/player dropall`）与假人间物品中转（`/player sendto`）积木、自主 AI（`brain`）、站位微调（`tpp`） |
+| **Carpet SDK Addition** | `carpet-sdk-addition` | https://github.com/ren-zaifei/Carpet-SDK-Addition | 可选扩展 | 禁用假人实体碰撞防挤偏、极速生成离线假人（本模组已内置上下线背包数据兜底恢复） |
+| **Carpet Ice Addition** | `carpet-ice-addition` | https://github.com/Ice2974/Carpet-Ice-Addition | 可选扩展 | 假人免疫荆棘反伤，保护持续攻击刷怪的假人 |
+| **QuickShulker** | `quickshulker` | https://github.com/kyrptonaught/quickshulker（26.x：https://github.com/MoRanpcy/quickshulker） | 可选扩展 | 在玩家背包、假人背包与双方末影箱内打开顶层可拖动潜影盒悬浮窗，不退出背包界面 |
+
 ### 支持版本与构建
 
 统一多版本仓库（`common/` 共享核心 + `versions/<mc>/` 共 11 个目标版本）：
